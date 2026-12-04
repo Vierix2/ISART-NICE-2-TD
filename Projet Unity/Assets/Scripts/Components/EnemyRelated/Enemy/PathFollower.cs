@@ -4,14 +4,14 @@ using UnityEngine;
 public class PathFollower : MonoBehaviour
 {
     private List<Transform> pathPoints;
-    [SerializeField] private Path path;
+    [SerializeField] public Path Path;
     [SerializeField] private float speed;
-    
+    private int index=0;
     private Transform currentDestination;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        pathPoints=path.GetPathPoints();
+        pathPoints=Path.GetPathPoints();
         Debug.Log(pathPoints.Count);
         currentDestination=pathPoints[0];
     }
@@ -20,8 +20,9 @@ public class PathFollower : MonoBehaviour
     
     void Update()
     {
-        Move();
+        
         CheckPoint();
+        Move();
     }
     
     private void CheckPoint()
@@ -40,9 +41,7 @@ public class PathFollower : MonoBehaviour
     }
     private void SetNextPoint()
     {
-        Transform point=pathPoints[0];
-        pathPoints.Remove(point);
-        pathPoints.Add(point);
-        currentDestination=pathPoints[0];
+        index++;
+        currentDestination=pathPoints[index%pathPoints.Count];
     }
 }
