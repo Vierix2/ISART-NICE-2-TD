@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8382387107826518712}
   - component: {fileID: 2759742625593063613}
   - component: {fileID: 17596428022095086}
-  - component: {fileID: 7748043333636666881}
+  - component: {fileID: 6391212906187123392}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
@@ -113,7 +113,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7748043333636666881
+--- !u!114 &6391212906187123392
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,8 +122,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 2995131080440469292}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 08e0dc921b124424c9f63330a42affc8, type: 3}
+  m_Script: {fileID: 11500000, guid: 48c0baa74ba780c48ad3fcd950ad5bbd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PathFollower
-  Path: {fileID: 0}
-  speed: 5
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBase

@@ -5,7 +5,7 @@ public class PathFollower : MonoBehaviour
 {
     private List<Transform> pathPoints;
     [SerializeField] public Path Path;
-    [SerializeField] private float speed;
+    [SerializeField] private float speed=5;
     private int index=0;
     private Transform currentDestination;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -36,6 +36,7 @@ public class PathFollower : MonoBehaviour
     {
         //move need to be switched to foward+rotation
     //need to add ground suppport
+    // if colision, need to prioritise getting back in line
         Vector3 direction=(currentDestination.position-transform.position).normalized;
         transform.position+=direction*speed*Time.deltaTime;
     }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -24,12 +25,14 @@ public class EnemySpawner : MonoBehaviour
             timeleft=timeBetweenSpawn;
             nb--;
             Debug.Log("spawn");
-            PathFollower enemy=Instantiate(EnemyPrefab,pathPoints[0].position,transform.rotation).GetComponent<PathFollower>();
-            if (nb == 1)
+            EnemyBase enemy=Instantiate(EnemyPrefab,pathPoints[0].position,transform.rotation).GetComponent<EnemyBase>();
+            
+            enemy.AddComponent<EnemyHealth>();
+            enemy.AddComponent<PathFollower>();
+            if(enemy.TryGet(out PathFollower pathFollower))
             {
-                enemy.GetComponent<Renderer>().material.color=Color.red;
+                pathFollower.Path=path;
             }
-            enemy.Path=path;
             
             
         }
