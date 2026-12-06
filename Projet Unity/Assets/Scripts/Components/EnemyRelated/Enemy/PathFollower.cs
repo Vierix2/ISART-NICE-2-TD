@@ -44,8 +44,10 @@ public class PathFollower : MonoBehaviour
         //move need to be switched to foward+rotation
     //need to add ground suppport
     // if colision, need to prioritise getting back in line
-        Vector3 direction=(currentDestination.position-transform.position).normalized;
-        transform.position+=direction*speed*Time.deltaTime;
+        transform.LookAt(currentDestination.position);
+        transform.position+=speed*Time.deltaTime*transform.forward;
+        /*Vector3 direction=(currentDestination.position-transform.position).normalized;
+        transform.position+=direction*speed*Time.deltaTime;*/
     }
     private void SetNextPoint()
     {
