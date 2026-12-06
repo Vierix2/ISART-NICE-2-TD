@@ -6,6 +6,7 @@ public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private GameObject EnemyPrefab;
     [SerializeField] private Path path;
+    [SerializeField] private PathFollower.EMode mode;
     private List<Transform> pathPoints;
     private float timeleft;
     [SerializeField]private float timeBetweenSpawn=3;
@@ -32,6 +33,7 @@ public class EnemySpawner : MonoBehaviour
             if(enemy.TryGet(out PathFollower pathFollower))
             {
                 pathFollower.Path=path;
+                pathFollower.Mode=mode;
             }
             
             

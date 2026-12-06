@@ -6,6 +6,13 @@ public class PathFollower : MonoBehaviour
     private List<Transform> pathPoints;
     [SerializeField] public Path Path;
     [SerializeField] private float speed=5;
+    [SerializeField] public EMode Mode;
+    public enum EMode
+    {
+        LOOP,
+        TP,
+        ONCE
+    }
     private int index=0;
     private Transform currentDestination;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,6 +50,26 @@ public class PathFollower : MonoBehaviour
     private void SetNextPoint()
     {
         index++;
-        currentDestination=pathPoints[index%pathPoints.Count];
+        switch (Mode)
+        {
+            case EMode.LOOP:
+                currentDestination =pathPoints[index%pathPoints.Count];
+                break;
+            case EMode.TP:
+                if(index==pathPoints.Count){
+                    index=1;
+                    gameObject.transform.position=pathPoints[0].position;
+                    }
+
+                currentDestination =pathPoints[index];
+                break;
+            case EMode.ONCE:
+                if(index==pathPoints.Count)Destroy(gameObject);
+                else currentDestination =pathPoints[index];
+                break;
+            default:
+                break;
+        }
+        
     }
 }
