@@ -4,9 +4,7 @@ using UnityEngine;
 public class TotemButton : MonoBehaviour
 {
     [SerializeField] private EnteringPlacementStatementHandler enteringPlacementStatementHandler;
-
-
-    private void TotemButtonClicked()
+    public void TotemButtonClicked()
     {
         if (enteringPlacementStatementHandler.IsInPlacementState)
         {
