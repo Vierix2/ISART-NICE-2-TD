@@ -1,26 +1,30 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class PathFollower : MonoBehaviour
 {
-    private List<Transform> pathPoints;
-    [SerializeField] public Path Path;
+    [SerializeField] public SplineContainer Path;
     [SerializeField] private float speed=5;
-    [SerializeField] public EMode Mode;
+    private SplineAnimate animate;
     public enum EMode
     {
         LOOP,
         TP,
         ONCE
     }
-    private int index=0;
-    private Transform currentDestination;
+    //private int index=0;
+    //private Transform currentDestination;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        pathPoints=Path.GetPathPoints();
-        Debug.Log(pathPoints.Count);
-        currentDestination=pathPoints[0];
+        animate=gameObject.AddComponent<SplineAnimate>();
+        animate.AnimationMethod=SplineAnimate.Method.Speed;
+        animate.Loop=SplineAnimate.LoopMode.Once;
+        animate.Container=Path;
+        animate.MaxSpeed=speed;
+        animate.Play();
+        
     }
 
     
@@ -28,11 +32,11 @@ public class PathFollower : MonoBehaviour
     void Update()
     {
         
-        CheckPoint();
-        Move();
+        /*CheckPoint();
+        Move();*/
     }
     
-    private void CheckPoint()
+    /*private void CheckPoint()
     {
         if (Vector3.Distance(transform.position, currentDestination.position) <= speed*Time.deltaTime)
         {
@@ -46,8 +50,8 @@ public class PathFollower : MonoBehaviour
     // if colision, need to prioritise getting back in line
         transform.LookAt(currentDestination.position);
         transform.position+=speed*Time.deltaTime*transform.forward;
-        /*Vector3 direction=(currentDestination.position-transform.position).normalized;
-        transform.position+=direction*speed*Time.deltaTime;*/
+        //Vector3 direction=(currentDestination.position-transform.position).normalized;
+        //transform.position+=direction*speed*Time.deltaTime;
     }
     private void SetNextPoint()
     {
@@ -73,5 +77,5 @@ public class PathFollower : MonoBehaviour
                 break;
         }
         
-    }
+    }*/
 }

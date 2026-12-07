@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+[Serializable]
+public struct WaveData
+{
+    public List<WaveElement> Elements;
+    
+}
+[Serializable]
+public struct WaveSpreadData
+{
+    public List<WaveIndividualElement> Elements;
+    public static WaveSpreadData Spread(WaveData waveData)
+    {
+        WaveSpreadData wave=new WaveSpreadData();
+        wave.Elements=new List<WaveIndividualElement>();
+        foreach(WaveElement element in waveData.Elements)
+        {
+            
+            for(int i=0; i<element.Number; i++)
+            {
+                wave.Elements.Add(WaveIndividualElement.Init(element.Type,element.TimeSinceStart+i*element.IntervalIfMany));
+            }
+            
+        }
+        return wave;
+    }
+}
+[Serializable]
+public struct WaveElement
+{
+    public EnemySpawner.EEnemyType Type;
+    public float TimeSinceStart;
+    public int Number;
+    public float IntervalIfMany;
+    
+}
+[Serializable]
+public struct WaveIndividualElement
+{
+    
+    public EnemySpawner.EEnemyType Type;
+    public float TimeSinceStart;
+    public static WaveIndividualElement Init(EnemySpawner.EEnemyType type, float timeSinceStart)
+    {
+        WaveIndividualElement element=new WaveIndividualElement();
+        element.Type=type;
+        element.TimeSinceStart=timeSinceStart;
+        return element;
+    }
+}
