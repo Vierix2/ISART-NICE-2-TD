@@ -25,4 +25,14 @@ public class EnteringPlacementStatementHandler : ScriptableObject
         }
         return ETower.NONE;
     }
+    
+    public void EnteringPlacementState()
+    {
+        IsInPlacementState = true;
+    }
+    public void ExitingPlacementState()
+    {
+        IsInPlacementState = false;
+    }
+
 }
