@@ -8,7 +8,15 @@ public class TotemButton : MonoBehaviour
 
     private void TotemButtonClicked()
     {
-        enteringPlacementStatementHandler.EnteringPlacementState();
-        enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.TOTEM);
+        if (enteringPlacementStatementHandler.IsInPlacementState)
+        {
+            enteringPlacementStatementHandler.ExitingPlacementState();
+            enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.NONE);
+        }
+        else
+        {
+            enteringPlacementStatementHandler.EnteringPlacementState();
+            enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.TOTEM);
+        }
     }
 }

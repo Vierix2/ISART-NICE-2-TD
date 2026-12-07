@@ -25,13 +25,15 @@ public class EnteringPlacementStatementHandler : ScriptableObject
         }
         return ETower.NONE;
     }
-    
+
     public void EnteringPlacementState()
     {
+        Debug.Log("Entering placement statement");
         IsInPlacementState = true;
     }
     public void ExitingPlacementState()
     {
+        Debug.Log("Entering placement statement");
         IsInPlacementState = false;
     }
 
