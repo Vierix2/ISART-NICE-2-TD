@@ -47,11 +47,11 @@ public class EnemySpawner : MonoBehaviour
     void Update()
     {
         time+=Time.deltaTime;
-        Debug.Log("time"+time);
+        //Debug.Log("time"+time);
         if (time >= nextSpawn&&spreadedWave[WaveToTest].Elements.Count>0)
         {
             
-            Debug.Log("spawn"+time);
+            //Debug.Log("spawn"+time);
             time=nextSpawn;
             EnemyBase enemy=Instantiate(factory[spreadedWave[WaveToTest].Elements[0].Type],transform.position,transform.rotation).GetComponent<EnemyBase>();
             if(spreadedWave[WaveToTest].Elements.Count>1)nextSpawn=spreadedWave[WaveToTest].Elements[1].TimeSinceStart;
@@ -61,13 +61,14 @@ public class EnemySpawner : MonoBehaviour
             enemy.AddComponent<EnemyCollision>();
             if(enemy.TryGet(out PathFollower pathFollower))
             {
-                SplineAnimate animate=new GameObject().AddComponent<SplineAnimate>();
+                /*SplineAnimate animate=new GameObject().AddComponent<SplineAnimate>();
                 animate.AnimationMethod=SplineAnimate.Method.Speed;
                 animate.Loop=SplineAnimate.LoopMode.Once;
                 animate.Container=path;
                 animate.MaxSpeed=pathFollower.Speed;
                 animate.Play();
-                pathFollower.Target=animate.gameObject.transform;
+                pathFollower.Target=animate.gameObject.transform;*/
+                pathFollower.Path=path;
             }
             
             
