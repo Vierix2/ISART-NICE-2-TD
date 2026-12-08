@@ -5,7 +5,7 @@ using UnityEngine.Splines;
 public class PathFollower : MonoBehaviour
 {
     [SerializeField] public SplineContainer Path;
-    [SerializeField] private float speed=5;
+    [SerializeField] public float Speed=5;
     private SplineAnimate animate;
     public enum EMode
     {
@@ -14,16 +14,16 @@ public class PathFollower : MonoBehaviour
         ONCE
     }
     //private int index=0;
-    //private Transform currentDestination;
+    public Transform Target;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        animate=gameObject.AddComponent<SplineAnimate>();
+        /*animate=gameObject.AddComponent<SplineAnimate>();
         animate.AnimationMethod=SplineAnimate.Method.Speed;
         animate.Loop=SplineAnimate.LoopMode.Once;
         animate.Container=Path;
         animate.MaxSpeed=speed;
-        animate.Play();
+        animate.Play();*/
         
     }
 
@@ -32,8 +32,8 @@ public class PathFollower : MonoBehaviour
     void Update()
     {
         
-        /*CheckPoint();
-        Move();*/
+        
+        Move();
     }
     
     /*private void CheckPoint()
@@ -42,18 +42,18 @@ public class PathFollower : MonoBehaviour
         {
             SetNextPoint();
         }
-    }
+    }*/
     private void Move()
     {
-        //move need to be switched to foward+rotation
+        
     //need to add ground suppport
     // if colision, need to prioritise getting back in line
-        transform.LookAt(currentDestination.position);
-        transform.position+=speed*Time.deltaTime*transform.forward;
+        transform.LookAt(Target.position);
+        transform.position+=Speed*Time.deltaTime*transform.forward;
         //Vector3 direction=(currentDestination.position-transform.position).normalized;
         //transform.position+=direction*speed*Time.deltaTime;
     }
-    private void SetNextPoint()
+    /*private void SetNextPoint()
     {
         index++;
         switch (Mode)

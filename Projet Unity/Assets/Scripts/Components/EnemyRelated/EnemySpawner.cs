@@ -61,7 +61,13 @@ public class EnemySpawner : MonoBehaviour
             enemy.AddComponent<EnemyCollision>();
             if(enemy.TryGet(out PathFollower pathFollower))
             {
-                pathFollower.Path=path;
+                SplineAnimate animate=new GameObject().AddComponent<SplineAnimate>();
+                animate.AnimationMethod=SplineAnimate.Method.Speed;
+                animate.Loop=SplineAnimate.LoopMode.Once;
+                animate.Container=path;
+                animate.MaxSpeed=pathFollower.Speed;
+                animate.Play();
+                pathFollower.Target=animate.gameObject.transform;
             }
             
             
