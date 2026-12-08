@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -26,6 +27,8 @@ public class EnemySpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        path.Evaluate(0, out float3 position,out float3 tangent, out float3 upVector);
+        transform.position=position;
         spreadedWave=new WaveSpreadData[waves.Length];
         for(int i=0; i < waves.Length; i++)
         {
@@ -36,6 +39,7 @@ public class EnemySpawner : MonoBehaviour
         {
             DB.Log("Type"+element.Type.ToString()+" time"+element.TimeSinceStart);
         }
+        nextSpawn=spreadedWave[WaveToTest].Elements[0].TimeSinceStart;
         
     }
 
@@ -43,10 +47,12 @@ public class EnemySpawner : MonoBehaviour
     void Update()
     {
         time+=Time.deltaTime;
+        Debug.Log("time"+time);
         if (time >= nextSpawn&&spreadedWave[WaveToTest].Elements.Count>0)
         {
+            
+            Debug.Log("spawn"+time);
             time=nextSpawn;
-            Debug.Log("spawn");
             EnemyBase enemy=Instantiate(factory[spreadedWave[WaveToTest].Elements[0].Type],transform.position,transform.rotation).GetComponent<EnemyBase>();
             if(spreadedWave[WaveToTest].Elements.Count>1)nextSpawn=spreadedWave[WaveToTest].Elements[1].TimeSinceStart;
             spreadedWave[WaveToTest].Elements.RemoveAt(0);
