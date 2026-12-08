@@ -33,7 +33,7 @@ public class EnteringPlacementStatementHandler : ScriptableObject
     }
     public void ExitingPlacementState()
     {
-        Debug.Log("Entering placement statement");
+        Debug.Log("Exiting placement statement");
         IsInPlacementState = false;
     }
 

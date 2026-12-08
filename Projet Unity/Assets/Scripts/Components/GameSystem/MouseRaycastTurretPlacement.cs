@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
 using Unity.VisualScripting;
 using UnityEditor.Build.Content;
 using UnityEngine;
@@ -11,9 +13,15 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private EnteringPlacementStatementHandler enteringPlacementStatementHandler;
 
+    private InputAction inputAction;
+
+    private bool IsGhostCreated = false;
+    private GameObject turretPreview;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
     }
 
     // Update is called once per frame
@@ -21,20 +29,27 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
     {
         if (enteringPlacementStatementHandler.IsInPlacementState)
         {
+            inputAction = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
             Mouse playerMouse = Mouse.current;
-            Ray mouseRay = playerCamera.ScreenPointToRay(Input.mousePosition);
-            GameObject turretPreview = default;
+            Ray mouseRay = playerCamera.ScreenPointToRay(inputAction.ReadValue<Vector2>());
+
             //TO DO : Layer mask
-            if (Physics.Raycast(playerCamera.transform.position, mouseRay.direction, out RaycastHit hitInfo, Mathf.Infinity, LayerMask.GetMask("Av_Avaible")))
+            if (Physics.Raycast(playerCamera.transform.position, mouseRay.direction, out RaycastHit hitInfo, Mathf.Infinity, LayerMask.GetMask("Av_Ground")))
             {
-                Debug.Log("Ground found");
-                turretPreview = Instantiate(ghostturretPrefab, hitInfo.transform.position, Quaternion.identity, trashGameOject.transform);
-                turretPreview.transform.position = hitInfo.transform.position;
+                if (!IsGhostCreated)
+                {
+                    turretPreview = Instantiate(ghostturretPrefab, hitInfo.transform.position, Quaternion.identity, trashGameOject.transform);
+                    turretPreview.transform.position = hitInfo.transform.position;
+                    IsGhostCreated = true;
+                }
+                else
+                {   
+                    turretPreview.transform.position = hitInfo.point;
+                }
             }
             else
             {
-                Destroy(turretPreview.gameObject);
-                Debug.Log("Ground not found");
+                if (IsGhostCreated) Destroy(turretPreview.gameObject); IsGhostCreated=false;
             }
         }
     }

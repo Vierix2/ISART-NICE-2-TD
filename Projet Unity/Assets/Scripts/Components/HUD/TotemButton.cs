@@ -16,5 +16,6 @@ public class TotemButton : MonoBehaviour
             enteringPlacementStatementHandler.EnteringPlacementState();
             enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.TOTEM);
         }
+        
     }
 }
