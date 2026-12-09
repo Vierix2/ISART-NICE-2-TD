@@ -585,22 +585,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   path: {fileID: 556249739}
   WaveToTest: 0
-  factory:
-    entries:
-    - Key: 0
-      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
-    - Key: 1
-      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
-    - Key: 2
-      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+  enemyData: {fileID: 11400000, guid: f9abf40f00ad1194aab2c7da645426c7, type: 2}
   waves:
   - Elements:
-    - Type: 0
+    - Type: 1
       TimeSinceStart: 1
       Number: 3
       IntervalIfMany: 0.1
-    - Type: 1
-      TimeSinceStart: 5
+    - Type: 0
+      TimeSinceStart: 2
       Number: 5
       IntervalIfMany: 0.1
   - Elements: []

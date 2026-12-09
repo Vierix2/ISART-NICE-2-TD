@@ -31,7 +31,7 @@ public struct WaveSpreadData
 [Serializable]
 public struct WaveElement
 {
-    public EnemySpawner.EEnemyType Type;
+    public EnemyData.EEnemyType Type;
     public float TimeSinceStart;
     public int Number;
     public float IntervalIfMany;
@@ -41,9 +41,9 @@ public struct WaveElement
 public struct WaveIndividualElement
 {
     
-    public EnemySpawner.EEnemyType Type;
+    public EnemyData.EEnemyType Type;
     public float TimeSinceStart;
-    public static WaveIndividualElement Init(EnemySpawner.EEnemyType type, float timeSinceStart)
+    public static WaveIndividualElement Init(EnemyData.EEnemyType type, float timeSinceStart)
     {
         WaveIndividualElement element=new WaveIndividualElement();
         element.Type=type;

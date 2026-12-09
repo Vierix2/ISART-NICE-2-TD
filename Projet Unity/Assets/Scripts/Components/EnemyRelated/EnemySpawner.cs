@@ -9,21 +9,16 @@ public class EnemySpawner : MonoBehaviour
     
     [SerializeField] private SplineContainer path;
     [SerializeField] private int WaveToTest=0;
+    [SerializeField] private EnemyData enemyData;
     
     
     private float time;
     
-    [SerializeField] private SerializableDictionary<EEnemyType,GameObject> factory;
     [SerializeField] private WaveData[] waves = new WaveData[5];
     
     private float nextSpawn;
     private WaveSpreadData[] spreadedWave;
-    public enum EEnemyType
-    {
-        Spirit,
-        Golem,
-        Crow
-    }
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,26 +45,16 @@ public class EnemySpawner : MonoBehaviour
         //Debug.Log("time"+time);
         if (time >= nextSpawn&&spreadedWave[WaveToTest].Elements.Count>0)
         {
-            
+            WaveIndividualElement element=spreadedWave[WaveToTest].Elements[0];
             //Debug.Log("spawn"+time);
             time=nextSpawn;
-            EnemyBase enemy=Instantiate(factory[spreadedWave[WaveToTest].Elements[0].Type],transform.position,transform.rotation).GetComponent<EnemyBase>();
+            EnemyBase enemy=Instantiate(enemyData.EnemyStats[element.Type].Prefab,transform.position,transform.rotation).GetComponent<EnemyBase>();
             if(spreadedWave[WaveToTest].Elements.Count>1)nextSpawn=spreadedWave[WaveToTest].Elements[1].TimeSinceStart;
             spreadedWave[WaveToTest].Elements.RemoveAt(0);
-            enemy.AddComponent<EnemyHealth>();
-            enemy.AddComponent<PathFollower>();
+            enemy.AddComponent<EnemyHealth>(enemyData.EnemyStats[element.Type].Health);
+            enemy.AddComponent<PathFollower>((path,enemyData.EnemyStats[element.Type].Speed));
             enemy.AddComponent<EnemyCollision>();
-            if(enemy.TryGet(out PathFollower pathFollower))
-            {
-                /*SplineAnimate animate=new GameObject().AddComponent<SplineAnimate>();
-                animate.AnimationMethod=SplineAnimate.Method.Speed;
-                animate.Loop=SplineAnimate.LoopMode.Once;
-                animate.Container=path;
-                animate.MaxSpeed=pathFollower.Speed;
-                animate.Play();
-                pathFollower.Target=animate.gameObject.transform;*/
-                pathFollower.Path=path;
-            }
+            
             
             
         }

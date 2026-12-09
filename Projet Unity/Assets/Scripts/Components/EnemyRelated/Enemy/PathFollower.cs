@@ -3,26 +3,31 @@ using UnityEngine;
 using UnityEngine.Splines;
 using UnityEngine.UIElements;
 
-public class PathFollower : MonoBehaviour
+public class PathFollower : MonoBehaviour,ICharacterComponent
 {
-    [SerializeField] public SplineContainer Path;
-    [SerializeField] public float Speed=5;
-    public SphereCollider DetectionCollider;
+    private SplineContainer Path;
+    private float Speed=5;
+    /*public SphereCollider DetectionCollider;
     private List<PathFollower> others=new List<PathFollower>();
     private float mindist=1.1f;
     public float Progress;
     float slow=1;
     float stopDistance;
     float slowDistance;
-    float pointOffset;
+    float pointOffset;*/
     //private int index=0;
-    //public Transform Target;
+    private SplineAnimate splineanimate;
+    private GameObject follower;
+    private Transform target;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        DetectionCollider=GetComponent<SphereCollider>();
+        target=splineanimate.gameObject.transform;
+        splineanimate.Completed+=OnPathFinished;
+        /*DetectionCollider=GetComponent<SphereCollider>();
         stopDistance=0.6f;
-        slowDistance= stopDistance *1.5f;
+        slowDistance= stopDistance *1.5f;*/
+
         /*animate=gameObject.AddComponent<SplineAnimate>();
         animate.AnimationMethod=SplineAnimate.Method.Speed;
         animate.Loop=SplineAnimate.LoopMode.Once;
@@ -31,16 +36,34 @@ public class PathFollower : MonoBehaviour
         animate.Play();*/
         
     }
-
-    void OnTriggerEnter(Collider other)
+    public void Init(object dependency)
+    {
+        Speed=(((SplineContainer,float))dependency).Item2;
+        follower=new GameObject();
+        SplineAnimate animate=follower.AddComponent<SplineAnimate>();
+        animate.AnimationMethod=SplineAnimate.Method.Speed;
+        animate.Loop=SplineAnimate.LoopMode.Once;
+        animate.Container=(((SplineContainer,float))dependency).Item1;
+        animate.MaxSpeed=Speed;
+        animate.Play();
+        
+        splineanimate=animate;
+                
+    }
+    /*void OnTriggerEnter(Collider other)
     {
         if(other.TryGetComponent(out PathFollower lother))others.Add(lother);
     }
     void OnTriggerExit(Collider other)
     {
         if(other.TryGetComponent(out PathFollower lother))others.Remove(lother);
+    }*/
+    void OnPathFinished()
+    {
+        splineanimate.Completed+=OnPathFinished;
+        Destroy(gameObject);
+        Destroy(follower);
     }
-
     void Update()
     {
         
@@ -58,7 +81,7 @@ public class PathFollower : MonoBehaviour
     private void Move()
     {
 
-        Progress+=(Speed*slow/Path.CalculateLength())*Time.deltaTime;
+        /*Progress+=(Speed*slow/Path.CalculateLength())*Time.deltaTime;
     //need to add ground suppport
     // if colision, need to prioritise getting back in line
         Path.Evaluate(Progress, out Unity.Mathematics.float3 splinePos, out Unity.Mathematics.float3 tangent, out Unity.Mathematics.float3 upVector);
@@ -114,13 +137,13 @@ public class PathFollower : MonoBehaviour
         pointOffset = Mathf.Lerp(pointOffset,targetOffset,2 * Time.deltaTime);
         transform.position=new Vector3(splinePos.x,splinePos.y,splinePos.z)+Vector3.right*pointOffset;
         
-        
+        */
         
 
 
         
-        //transform.LookAt(Target.position);
-        //transform.position+=Speed*Time.deltaTime*transform.forward;
+        transform.LookAt(target.position);
+        transform.position+=Speed*Time.deltaTime*transform.forward;
         //Vector3 direction=(currentDestination.position-transform.position).normalized;
         //transform.position+=direction*speed*Time.deltaTime;
     }
