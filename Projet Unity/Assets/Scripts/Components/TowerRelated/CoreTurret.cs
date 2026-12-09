@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum ETower
@@ -8,17 +9,44 @@ public enum ETower
     AXE = 3,
     TREBUCHET = 4
 }
-public class CoreTurret : MonoBehaviour
+public class CoreTurret : MonoBehaviour, ITower
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [field:SerializeField] public TowerData TowerData{get;private set;}
+    [field:SerializeField] public GameObject TowerRangeGameObjectPrefab {get;private set;}
+    private GameObject TowerRangeGameObject;
+    public TowerRangeSystem TowerRangeSystem {get; private set;}
+    public TowerTargetSystem TowerTargetSystem {get;private set;}
+    public TowerUpgradeSystem TowerUpgradeSystem {get;private set;}
+ 
     void Start()
+    {
+        if (TowerRangeGameObjectPrefab == null) Debug.LogError("[CoreTurret] Tower Range GameObject not set in inspector");
+        EntryPoint();
+        Debug.Log("[Core Turret] Turret placed");
+    }
+    void Update()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void EntryPoint()
     {
-        
+        //Add all components systems
+        TowerTargetSystem = this.AddComponent<TowerTargetSystem>();
+        TowerUpgradeSystem = this.AddComponent<TowerUpgradeSystem>();
+
+        TowerRangeGameObject = CreateRange();
+
+        //Get All components system
+        TowerRangeSystem = TowerRangeGameObject.GetComponent<TowerRangeSystem>();
+
+        //Initialise all component
+        TowerRangeSystem.Initialisation(TowerData);
+    }
+
+    private GameObject CreateRange()
+    {
+        GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position + new Vector3(0,0.6f,0), Quaternion.identity,this.transform); 
+        return rangeInstance;
     }
 }

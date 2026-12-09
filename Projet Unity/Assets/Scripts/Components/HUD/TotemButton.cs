@@ -3,19 +3,18 @@ using UnityEngine;
 
 public class TotemButton : MonoBehaviour
 {
-    [SerializeField] private EnteringPlacementStatementHandler enteringPlacementStatementHandler;
+    [SerializeField] private TowerPlacementStatementHandler towerPlacementStatementHandler;
     public void TotemButtonClicked()
     {
-        if (enteringPlacementStatementHandler.IsInPlacementState)
+        if (towerPlacementStatementHandler.IsInPlacementState)
         {
-            enteringPlacementStatementHandler.ExitingPlacementState();
-            enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.NONE);
+            towerPlacementStatementHandler.ExitingPlacementState();
+            towerPlacementStatementHandler.SwitchSelectedTowerTo(ETower.NONE);
         }
         else
         {
-            enteringPlacementStatementHandler.EnteringPlacementState();
-            enteringPlacementStatementHandler.SwitchSelectedTowerTo(ETower.TOTEM);
+            towerPlacementStatementHandler.EnteringPlacementState();
+            towerPlacementStatementHandler.SwitchSelectedTowerTo(ETower.TOTEM);
         }
-        
     }
 }

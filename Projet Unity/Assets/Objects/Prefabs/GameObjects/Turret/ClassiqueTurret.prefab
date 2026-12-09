@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 62126545275188646}
   - component: {fileID: 7481948194871592413}
   - component: {fileID: 1888582022492771186}
+  - component: {fileID: -7186559582062391795}
   m_Layer: 0
   m_Name: ClassiqueTurret
   m_TagString: Untagged
@@ -113,6 +114,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-7186559582062391795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2940212796326674377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3983b85f99157d74c8fc8bd356c3e885, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoreTurret
+  <TowerData>k__BackingField: {fileID: 11400000, guid: 9642ef9db9310024db33d1647fab2eb1, type: 2}
+  <TowerRangeGameObjectPrefab>k__BackingField: {fileID: 7935871467652554931, guid: 23f58a8ea668aed4ebf0c28181c34033, type: 3}
 --- !u!1 &4310818481701448843
 GameObject:
   m_ObjectHideFlags: 0

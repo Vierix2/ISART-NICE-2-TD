@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 using Unity.VisualScripting;
@@ -7,44 +8,54 @@ using UnityEngine.InputSystem;
 
 public class MouseRaycastTurretPlacement : MonoBehaviour
 {
-    [SerializeField] private GameObject turretPrefab;
     [SerializeField] private GameObject trashGameOject;
-    [SerializeField] private GameObject ghostturretPrefab;
     [SerializeField] private Camera playerCamera;
-    [SerializeField] private EnteringPlacementStatementHandler enteringPlacementStatementHandler;
+    [SerializeField] private TowerPlacementStatementHandler towerPlacementStatementHandler;
 
-    private InputAction inputAction;
+    private TowerGenerator towerGenerator = new TowerGenerator();
 
+    private Vector3 TURRET_PLACEMENT_OFFSET = new Vector3(0,0.5f,0);
+    private InputAction mousePosition;
+    private InputAction mouseClick;
     private bool IsGhostCreated = false;
     private GameObject turretPreview;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private int maxTower = 1;
+    private int numTowerPlaced = 0;
 
     // Update is called once per frame
     void Update()
     {
-        if (enteringPlacementStatementHandler.IsInPlacementState)
+        if (towerPlacementStatementHandler.IsInPlacementState)
         {
-            inputAction = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
+            mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
+            mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
             Mouse playerMouse = Mouse.current;
-            Ray mouseRay = playerCamera.ScreenPointToRay(inputAction.ReadValue<Vector2>());
+            Ray mouseRay = playerCamera.ScreenPointToRay(mousePosition.ReadValue<Vector2>());
+
 
             //TO DO : Layer mask
             if (Physics.Raycast(playerCamera.transform.position, mouseRay.direction, out RaycastHit hitInfo, Mathf.Infinity, LayerMask.GetMask("Av_Ground")))
             {
-                if (!IsGhostCreated)
+                Vector3 mouseHitGroundPosition = hitInfo.point + TURRET_PLACEMENT_OFFSET;
+                if (IsGhostCreated)
                 {
-                    turretPreview = Instantiate(ghostturretPrefab, hitInfo.transform.position, Quaternion.identity, trashGameOject.transform);
-                    turretPreview.transform.position = hitInfo.transform.position;
-                    IsGhostCreated = true;
+                    turretPreview.transform.position = mouseHitGroundPosition;
+                    
+                    if (mouseClick.ReadValue<float>() == 1 && numTowerPlaced < maxTower)
+                    {
+                        // Debug.Log(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower));
+                        // Debug.Log(mouseHitGroundPosition);
+                        // Debug.Log(trashGameOject.transform);
+                        towerGenerator.CreateTower(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, trashGameOject.transform);
+                        numTowerPlaced++;
+                    }
                 }
                 else
-                {   
-                    turretPreview.transform.position = hitInfo.point;
+                {
+                    turretPreview = Instantiate(towerPlacementStatementHandler.GetGhost(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, Quaternion.identity, trashGameOject.transform);
+                    turretPreview.transform.position = mouseHitGroundPosition;
+                    IsGhostCreated = true;
                 }
             }
             else
