@@ -119,6 +119,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &531340317
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.38304517
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.2656407
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
+      propertyPath: m_Name
+      value: BUENO_Blocking_Diorama
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c4f937d4cb82d744a80d6cf56cd219e5, type: 3}
 --- !u!1 &583191829
 GameObject:
   m_ObjectHideFlags: 0
@@ -629,3 +686,4 @@ SceneRoots:
   - {fileID: 583191831}
   - {fileID: 1160260330}
   - {fileID: 1654988203}
+  - {fileID: 531340317}
