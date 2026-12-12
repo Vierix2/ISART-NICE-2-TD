@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 
 public class EnemyCollision : MonoBehaviour, ITargetable
 {
-    
+    [SerializeField] private WaveHandlerRes waveHandlerRes;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,5 +14,9 @@ public class EnemyCollision : MonoBehaviour, ITargetable
     void Update()
     {
         
+    }
+    void OnDestroy()
+    {
+        waveHandlerRes.SubstractEnemyCount();
     }
 }

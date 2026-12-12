@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -10,7 +11,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private SplineContainer path;
     [SerializeField] private int WaveToTest=0;
     [SerializeField] private EnemyData enemyData;
-    
+    [SerializeField] private WaveHandlerRes waveHandlerRes;
     
     private float time;
     
@@ -22,6 +23,7 @@ public class EnemySpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         path.Evaluate(0, out float3 position,out float3 tangent, out float3 upVector);
         transform.position=position;
         spreadedWave=new WaveSpreadData[waves.Length];
@@ -35,7 +37,18 @@ public class EnemySpawner : MonoBehaviour
             DB.Log("Type"+element.Type.ToString()+" time"+element.TimeSinceStart);
         }
         nextSpawn=spreadedWave[WaveToTest].Elements[0].TimeSinceStart;
+        int nEnemy=0;
         
+        foreach(WaveSpreadData wave in spreadedWave)
+        {
+            
+            foreach(WaveIndividualElement element in wave.Elements)
+            {
+                nEnemy++;
+            }
+        }
+        waveHandlerRes.AddEnemyCount(nEnemy);
+        waveHandlerRes.SetWaveNumber(spreadedWave.Count());
     }
 
     // Update is called once per frame
@@ -54,6 +67,7 @@ public class EnemySpawner : MonoBehaviour
             enemy.AddComponent<EnemyHealth>(enemyData.EnemyStats[element.Type].Health);
             enemy.AddComponent<PathFollower>((path,enemyData.EnemyStats[element.Type].Speed));
             enemy.AddComponent<EnemyCollision>();
+            
             
             
             
