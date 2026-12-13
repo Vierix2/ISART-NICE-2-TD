@@ -20,8 +20,10 @@ public class WaveHandlerRes : ScriptableObject
     {
         SubstractEnemyCountEvent.Invoke();
     }
+    public event Action StartNextWave;
     public void SetNextWave()
     {
         CurrentWave++;
+        StartNextWave.Invoke();
     }
 }

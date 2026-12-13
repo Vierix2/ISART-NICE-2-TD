@@ -9,7 +9,7 @@ public class EnemySpawner : MonoBehaviour
 {
     
     [SerializeField] private SplineContainer path;
-    [SerializeField] private int WaveToTest=0;
+
     [SerializeField] private EnemyData enemyData;
     [SerializeField] private WaveHandlerRes waveHandlerRes;
     
@@ -23,7 +23,7 @@ public class EnemySpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        waveHandlerRes.StartNextWave+=NextWave;
         path.Evaluate(0, out float3 position,out float3 tangent, out float3 upVector);
         transform.position=position;
         spreadedWave=new WaveSpreadData[waves.Length];
@@ -32,23 +32,27 @@ public class EnemySpawner : MonoBehaviour
             DB.Log(waves[i]);
             if(waves[i].Elements!=null)spreadedWave[i]=WaveSpreadData.Spread(waves[i]);
         }
-        foreach(WaveIndividualElement element in spreadedWave[WaveToTest].Elements)
+        foreach(WaveIndividualElement element in spreadedWave[waveHandlerRes.CurrentWave].Elements)
         {
             DB.Log("Type"+element.Type.ToString()+" time"+element.TimeSinceStart);
         }
-        nextSpawn=spreadedWave[WaveToTest].Elements[0].TimeSinceStart;
+        NextWave();
+        
+    }
+    private void NextWave()
+    {
         int nEnemy=0;
         
-        foreach(WaveSpreadData wave in spreadedWave)
-        {
-            
-            foreach(WaveIndividualElement element in wave.Elements)
+        
+            foreach(WaveIndividualElement element in spreadedWave[waveHandlerRes.CurrentWave].Elements)
             {
                 nEnemy++;
             }
-        }
+        
         waveHandlerRes.AddEnemyCount(nEnemy);
-        waveHandlerRes.SetWaveNumber(spreadedWave.Count());
+        
+        nextSpawn=spreadedWave[waveHandlerRes.CurrentWave].Elements[0].TimeSinceStart;
+        time=0;
     }
 
     // Update is called once per frame
@@ -56,14 +60,14 @@ public class EnemySpawner : MonoBehaviour
     {
         time+=Time.deltaTime;
         //Debug.Log("time"+time);
-        if (time >= nextSpawn&&spreadedWave[WaveToTest].Elements.Count>0)
+        if (time >= nextSpawn&&spreadedWave[waveHandlerRes.CurrentWave].Elements.Count>0)
         {
-            WaveIndividualElement element=spreadedWave[WaveToTest].Elements[0];
+            WaveIndividualElement element=spreadedWave[waveHandlerRes.CurrentWave].Elements[0];
             //Debug.Log("spawn"+time);
             time=nextSpawn;
             EnemyBase enemy=Instantiate(enemyData.EnemyStats[element.Type].Prefab,transform.position,transform.rotation).GetComponent<EnemyBase>();
-            if(spreadedWave[WaveToTest].Elements.Count>1)nextSpawn=spreadedWave[WaveToTest].Elements[1].TimeSinceStart;
-            spreadedWave[WaveToTest].Elements.RemoveAt(0);
+            if(spreadedWave[waveHandlerRes.CurrentWave].Elements.Count>1)nextSpawn=spreadedWave[waveHandlerRes.CurrentWave].Elements[1].TimeSinceStart;
+            spreadedWave[waveHandlerRes.CurrentWave].Elements.RemoveAt(0);
             enemy.AddComponent<EnemyHealth>(enemyData.EnemyStats[element.Type].Health);
             enemy.AddComponent<PathFollower>((path,enemyData.EnemyStats[element.Type].Speed));
             enemy.AddComponent<EnemyCollision>();

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 public class EnemyBase : MonoBehaviour, ICharacter
 {
+    [SerializeField] private WaveHandlerRes waveHandlerRes;
     public Dictionary<Type, object> Capabilities { get; private set;}
     public void Add<T>(T capability) => Capabilities[typeof(T)] = capability;
     public void AddComponent<T>(object dependency=null) where T : Component,ICharacterComponent
@@ -27,5 +28,9 @@ public class EnemyBase : MonoBehaviour, ICharacter
     void Update()
     {
         
+    }
+    void OnDestroy()
+    {
+        waveHandlerRes.SubstractEnemyCount();
     }
 }

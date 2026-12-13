@@ -60,7 +60,7 @@ public class PathFollower : MonoBehaviour,ICharacterComponent
     }*/
     void OnPathFinished()
     {
-        splineanimate.Completed+=OnPathFinished;
+        splineanimate.Completed-=OnPathFinished;
         Destroy(gameObject);
         Destroy(follower);
     }

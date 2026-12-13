@@ -241,6 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c0baa74ba780c48ad3fcd950ad5bbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
+  waveHandlerRes: {fileID: 11400000, guid: ab9792fdd59540441a8ab6452e8e49b9, type: 2}
 --- !u!54 &6256361046173735349
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -264,7 +265,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
