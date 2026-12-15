@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour, IDamageable
+public class EnemyHealth : MonoBehaviour, IDamageable, ICharacterComponent
 {
     public float Health {get;private set;}
     public void TakeDamage(float damage)
@@ -13,15 +13,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         }
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Init(object dependency)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Health=(float)dependency;
     }
 }

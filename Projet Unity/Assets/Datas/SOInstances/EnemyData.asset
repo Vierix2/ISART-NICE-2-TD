@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b513a159676a856479554c99fe4fe865, type: 3}
+  m_Name: EnemyData
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  EnemyStats:
+    entries:
+    - Key: 0
+      Value:
+        <Health>k__BackingField: 25
+        <Speed>k__BackingField: 7
+        <DMG>k__BackingField: 1
+        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+    - Key: 1
+      Value:
+        <Health>k__BackingField: 100
+        <Speed>k__BackingField: 5
+        <DMG>k__BackingField: 5
+        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+    - Key: 2
+      Value:
+        <Health>k__BackingField: 50
+        <Speed>k__BackingField: 5
+        <DMG>k__BackingField: 2
+        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}

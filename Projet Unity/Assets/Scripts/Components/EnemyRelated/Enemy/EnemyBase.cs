@@ -1,13 +1,17 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 public class EnemyBase : MonoBehaviour, ICharacter
 {
+    [SerializeField] private WaveHandlerRes waveHandlerRes;
     public Dictionary<Type, object> Capabilities { get; private set;}
     public void Add<T>(T capability) => Capabilities[typeof(T)] = capability;
-    public void AddComponent<T>() where T : Component
+    public void AddComponent<T>(object dependency=null) where T : Component,ICharacterComponent
     {
-        Add(gameObject.AddComponent<T>());
+        T capability= gameObject.AddComponent<T>();
+        capability.Init(dependency);
+        Capabilities[typeof(T)] = capability;
     }
     public bool TryGet<T>(out T capability)
     {
@@ -24,5 +28,9 @@ public class EnemyBase : MonoBehaviour, ICharacter
     void Update()
     {
         
+    }
+    void OnDestroy()
+    {
+        waveHandlerRes.SubstractEnemyCount();
     }
 }
