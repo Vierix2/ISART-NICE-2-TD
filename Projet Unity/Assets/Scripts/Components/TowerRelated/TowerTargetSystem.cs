@@ -4,20 +4,26 @@ using UnityEngine;
 public class TowerTargetSystem : MonoBehaviour
 {
 
-    private float tickbeforeaction = 0.1f;
-    private float itick = 0;
+    private float _tickbeforeaction = 0.1f;
+    private float _itick = 0;
+    private ITower tower;
 
 
     // Update is called once per frame
     void Update()
     {
-        itick += Time.deltaTime;
-        Quaternion newRotation = Quaternion.identity;
-        if (itick >= tickbeforeaction)
-        {
-            newRotation = new Quaternion(0,this.transform.rotation.y + 10,0,0);
-            itick = 0;
-        }
-        transform.rotation = Quaternion.Lerp(transform.rotation, newRotation, Time.deltaTime * 1.9f);
+        // itick += Time.deltaTime;
+        // Quaternion newRotation = Quaternion.identity;
+        // if (itick >= tickbeforeaction)
+        // {
+        //     newRotation = new Quaternion(0,this.transform.rotation.y + 10,0,0);
+        //     itick = 0;
+        // }
+        // transform.rotation = Quaternion.Lerp(transform.rotation, newRotation, Time.deltaTime * 1.9f);
+    }
+
+    public void Initialisation(ITower towerToGive)
+    {
+        tower = towerToGive;   
     }
 }

@@ -43,12 +43,12 @@ public class WaveManager : MonoBehaviour
     public void AddEnemyCount(int enemyToAdd)
     {
         EnemyLeft+=enemyToAdd;
-        DB.Log("Enemy Count + =" + EnemyLeft);
+        // DB.Log("Enemy Count + =" + EnemyLeft);
     }
     public void SubstractEnemyCount()
     {
         EnemyLeft--;
-        DB.Log("Enemy Count - =" + EnemyLeft);
+        // DB.Log("Enemy Count - =" + EnemyLeft);
         if (EnemyLeft == 0)
         {
             DB.Log("endwave");

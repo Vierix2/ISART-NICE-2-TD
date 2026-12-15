@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class TowerRangeSystem : MonoBehaviour
 {
-    [SerializeField] private Canvas towerRangeCanvas;
+    [SerializeField] private Canvas towerRangeObject;
     private ITower tower;
     private TowerData towerData;
     public List<ITargetable> targetableList;
-    public void Initialisation(TowerData initTowerData, ITower tower)
+    public void Initialisation(TowerData initTowerData)
     {
         towerData = initTowerData;
         UpdateRangePreview();
@@ -17,18 +17,25 @@ public class TowerRangeSystem : MonoBehaviour
     }
     public void UpdateRangePreview()
     {
-        Debug.Log("[TowerRangeViewer] Tower range Upgrade");
-        towerRangeCanvas.transform.localScale *= 2f;
+        towerRangeObject.transform.localScale *= 0.5f;
     }
 
     public void OnCollisionEnter(Collision collision)
     {
         Debug.Log("[TowerRangeSystem] something in");
     }
+    public void OnCollisionExit(Collision collision)
+    {
+        Debug.Log("[TowerRangeSystem] something out");
+    }
 
     //Add a Targetable in the list of targetable in list
     public ITargetable AddTargetInList()
     {
         return null;
+    }
+    void Update()
+    {
+        transform.rotation *= new Quaternion(0,1,0,0);
     }
 }

@@ -14,7 +14,7 @@ public class CoreTurret : MonoBehaviour, ITower
 {
     [field:SerializeField] public TowerData TowerData{get;private set;}
     [field:SerializeField] public GameObject TowerRangeGameObjectPrefab {get;private set;}
-    private GameObject TowerRangeGameObject;
+    private GameObject towerRangeGameObject;
     public TowerRangeSystem TowerRangeSystem {get; private set;}
     public TowerTargetSystem TowerTargetSystem {get;private set;}
     public TowerUpgradeSystem TowerUpgradeSystem {get;private set;}
@@ -26,24 +26,30 @@ public class CoreTurret : MonoBehaviour, ITower
         EntryPoint();
         Debug.Log("[Core Turret] Turret placed");
     }
+
+    void Reset()
+    {
+    }
+
     public void EntryPoint()
     {
         //Add all components systems
         TowerTargetSystem = this.AddComponent<TowerTargetSystem>();
         TowerUpgradeSystem = this.AddComponent<TowerUpgradeSystem>();
 
-        TowerRangeGameObject = CreateRange();
+        towerRangeGameObject = CreateRange();
 
-        //Get All components system
-        TowerRangeSystem = TowerRangeGameObject.GetComponent<TowerRangeSystem>();
+        //Get All components script system
+        TowerRangeSystem = towerRangeGameObject.GetComponent<TowerRangeSystem>();
 
         //Initialise all component
-        TowerRangeSystem.Initialisation(TowerData, this);
+        TowerRangeSystem.Initialisation(TowerData);
+        TowerTargetSystem.Initialisation(this);
     }
 
     private GameObject CreateRange()
     {
-        GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position + new Vector3(0,0.6f,0), Quaternion.identity,this.transform); 
+        GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position, Quaternion.identity,this.transform); 
         return rangeInstance;
     }
 }
