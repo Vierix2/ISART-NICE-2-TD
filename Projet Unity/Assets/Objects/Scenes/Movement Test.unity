@@ -166,10 +166,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoatVisualLean
   movement: {fileID: 485493419}
   turnLoad: {fileID: 485493426}
-  maxLeanAngle: 14
-  leanInStrength: 50
-  leanOutStrength: 12
-  leanAntiBounce: 7
+  maxLeanAngle: 14.01
+  leanInStrength: 50.01
+  leanOutStrength: 12.01
+  leanAntiBounce: 7.01
   sharpTurnShake: 60
   maxNoseTilt: 4
   noseTiltPerAcceleration: 0.4
@@ -410,17 +410,17 @@ MonoBehaviour:
   - {fileID: 954047742}
   - {fileID: 1675178314}
   - {fileID: 1216892608}
-  floatHeight: 1.4
-  floatStrength: 12
-  floatAntiBounce: 3.5
-  waterCheckDistance: 3
+  floatHeight: 1.41
+  floatStrength: 12.01
+  floatAntiBounce: 3.51
+  waterCheckDistance: 3.01
   waterLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  uprightPull: 40
-  uprightAntiBounce: 6
-  airUprightPull: 20
-  airUprightAntiBounce: 4
+  uprightPull: 40.01
+  uprightAntiBounce: 6.01
+  airUprightPull: 20.01
+  airUprightAntiBounce: 4.01
   maxSpeed: 24
   maxReverseSpeed: 8
   acceleration: 1.6
@@ -477,8 +477,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoatAirGravity
   body: {fileID: 485493422}
   movement: {fileID: 485493419}
-  jumpGravity: 18
-  maxVerticalSpeed: 10
+  jumpGravity: 18.1
+  maxVerticalSpeed: 10.1
   gravityOverJump:
     serializedVersion: 2
     m_Curve:
@@ -607,10 +607,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29eea06ba15219846b207bbcff2357e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatLandingDetector
-  body: {fileID: 485493422}
-  movement: {fileID: 485493419}
-  minAirTime: 0.2
-  minLandingSpeed: 2
   OnLanded:
     m_PersistentCalls:
       m_Calls:
@@ -626,6 +622,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  body: {fileID: 485493422}
+  movement: {fileID: 485493419}
+  minAirTime: 0.2
+  minLandingSpeed: 2
 --- !u!114 &485493425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -641,9 +641,9 @@ MonoBehaviour:
   body: {fileID: 485493422}
   movement: {fileID: 485493419}
   turnLoad: {fileID: 485493426}
-  outerSideRaise: 0.45
-  innerSideDrop: 0.2
-  noseRaise: 0.35
+  outerSideRaise: 0.451
+  innerSideDrop: 1
+  noseRaise: 0.351
   noseRaiseStartSpeed: 0.5
   leanInSpeed: 5
   leanOutSpeed: 1.5
@@ -905,8 +905,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f578e93d1f521d0408b27e63f4a600f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatCameraFov
-  cameraToZoom: {fileID: 904383809}
   movement: {fileID: 485493419}
+  cameraToZoom: {fileID: 904383809}
   normalFov: 55
   extraFovAtMaxSpeed: 10
   fovSmoothing: 2
