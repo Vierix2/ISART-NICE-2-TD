@@ -1,8 +1,9 @@
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour, IDamageable, ICharacterComponent
+public class EnemyHealth : MonoBehaviour, IDamageable
 {
-    public float Health {get;private set;}
+    
+    [field:SerializeField] public float Health {get;private set;}
     public void TakeDamage(float damage)
     {
         Health-=damage;
@@ -13,8 +14,5 @@ public class EnemyHealth : MonoBehaviour, IDamageable, ICharacterComponent
 
         }
     }
-    public void Init(object dependency)
-    {
-        Health=(float)dependency;
-    }
+    
 }

@@ -65,12 +65,10 @@ public class EnemySpawner : MonoBehaviour
             WaveIndividualElement element=spreadedWave[waveHandlerRes.CurrentWave].Elements[0];
             //Debug.Log("spawn"+time);
             time=nextSpawn;
-            EnemyBase enemy=Instantiate(enemyData.EnemyStats[element.Type].Prefab,transform.position,transform.rotation).GetComponent<EnemyBase>();
+            PathFollower enemy=Instantiate(enemyData.EnemyStats[element.Type].Prefab,transform.position,transform.rotation).GetComponent<PathFollower>();
             if(spreadedWave[waveHandlerRes.CurrentWave].Elements.Count>1)nextSpawn=spreadedWave[waveHandlerRes.CurrentWave].Elements[1].TimeSinceStart;
             spreadedWave[waveHandlerRes.CurrentWave].Elements.RemoveAt(0);
-            enemy.AddComponent<EnemyHealth>(enemyData.EnemyStats[element.Type].Health);
-            enemy.AddComponent<PathFollower>((path,enemyData.EnemyStats[element.Type].Speed));
-            enemy.AddComponent<EnemyCollision>();
+            enemy.Path=path;
             
             
             

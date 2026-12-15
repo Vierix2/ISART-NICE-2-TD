@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.Splines;
 using UnityEngine.UIElements;
 
-public class PathFollower : MonoBehaviour,ICharacterComponent
+public class PathFollower : MonoBehaviour
 {
-    private SplineContainer Path;
-    private float Speed=5;
+    public SplineContainer Path;
+    [SerializeField] private float Speed=5;
     /*public SphereCollider DetectionCollider;
     private List<PathFollower> others=new List<PathFollower>();
     private float mindist=1.1f;
@@ -35,19 +35,20 @@ public class PathFollower : MonoBehaviour,ICharacterComponent
         animate.MaxSpeed=speed;
         animate.Play();*/
         
-    }
-    public void Init(object dependency)
-    {
-        Speed=(((SplineContainer,float))dependency).Item2;
         follower=new GameObject();
         SplineAnimate animate=follower.AddComponent<SplineAnimate>();
         animate.AnimationMethod=SplineAnimate.Method.Speed;
         animate.Loop=SplineAnimate.LoopMode.Once;
-        animate.Container=(((SplineContainer,float))dependency).Item1;
+        animate.Container=Path;
         animate.MaxSpeed=Speed;
         animate.Play();
         
         splineanimate=animate;
+        
+    }
+    public void Init(object dependency)
+    {
+        
                 
     }
     /*void OnTriggerEnter(Collider other)
