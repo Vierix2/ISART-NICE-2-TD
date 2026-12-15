@@ -44,9 +44,6 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
                     
                     if (mouseClick.ReadValue<float>() == 1 && numTowerPlaced < maxTower)
                     {
-                        // Debug.Log(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower));
-                        // Debug.Log(mouseHitGroundPosition);
-                        // Debug.Log(trashGameOject.transform);
                         towerGenerator.CreateTower(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, trashGameOject.transform);
                         numTowerPlaced++;
                     }

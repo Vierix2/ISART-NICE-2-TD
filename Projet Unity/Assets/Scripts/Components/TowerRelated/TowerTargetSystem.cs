@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 
 public class TowerTargetSystem : MonoBehaviour
 {
 
-    private float tickbeforeaction = 0.5f;
+    private float tickbeforeaction = 0.1f;
     private float itick = 0;
 
 
@@ -11,11 +12,12 @@ public class TowerTargetSystem : MonoBehaviour
     void Update()
     {
         itick += Time.deltaTime;
+        Quaternion newRotation = Quaternion.identity;
         if (itick >= tickbeforeaction)
         {
-            Quaternion newRotation = new Quaternion(Random.Range(-90f,90f),Random.Range(-90f,90f),Random.Range(-90f,90f),0);
-            transform.rotation = Quaternion.Lerp(transform.rotation, newRotation, (float)Time.deltaTime*2%1);
+            newRotation = new Quaternion(0,this.transform.rotation.y + 10,0,0);
             itick = 0;
         }
+        transform.rotation = Quaternion.Lerp(transform.rotation, newRotation, Time.deltaTime * 1.9f);
     }
 }

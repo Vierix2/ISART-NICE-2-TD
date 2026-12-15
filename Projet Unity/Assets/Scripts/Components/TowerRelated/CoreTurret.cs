@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ public class CoreTurret : MonoBehaviour, ITower
     public TowerRangeSystem TowerRangeSystem {get; private set;}
     public TowerTargetSystem TowerTargetSystem {get;private set;}
     public TowerUpgradeSystem TowerUpgradeSystem {get;private set;}
+    public List<ITargetable> TargetInRange {get;private set;} = new List<ITargetable>();
  
     void Start()
     {
@@ -24,11 +26,6 @@ public class CoreTurret : MonoBehaviour, ITower
         EntryPoint();
         Debug.Log("[Core Turret] Turret placed");
     }
-    void Update()
-    {
-        
-    }
-
     public void EntryPoint()
     {
         //Add all components systems
@@ -41,7 +38,7 @@ public class CoreTurret : MonoBehaviour, ITower
         TowerRangeSystem = TowerRangeGameObject.GetComponent<TowerRangeSystem>();
 
         //Initialise all component
-        TowerRangeSystem.Initialisation(TowerData);
+        TowerRangeSystem.Initialisation(TowerData, this);
     }
 
     private GameObject CreateRange()
