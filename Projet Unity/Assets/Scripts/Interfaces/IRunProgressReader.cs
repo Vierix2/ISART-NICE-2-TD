@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class IRunProgressReader
+public interface IRunProgressReader
 {
+    int CurrentTdLevel {  get; }
     
 }

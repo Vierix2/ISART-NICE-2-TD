@@ -1,6 +1,8 @@
+using System.Threading.Tasks;
 using UnityEngine;
 
-public class ISceneTransitioner
+public interface ISceneTransitioner
 {
-    
+    bool IsTransitioning { get; }
+    Task TransitionToAsync(string ScenenName);
 }
