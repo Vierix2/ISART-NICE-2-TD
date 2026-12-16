@@ -92,7 +92,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 77214010035090639, guid: 21984106fb79a934aaf451ff0c192a13, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 7175570086283845124}
   m_SourcePrefab: {fileID: 100100000, guid: 21984106fb79a934aaf451ff0c192a13, type: 3}
 --- !u!114 &271620397919759543 stripped
 MonoBehaviour:
@@ -105,12 +108,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3fa63edbd624df4a8f1b89937c11f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatVisualLean
+--- !u!1 &798866026121976716 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 77214010035090639, guid: 21984106fb79a934aaf451ff0c192a13, type: 3}
+  m_PrefabInstance: {fileID: 721831379351105347}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &7175570086283845124
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798866026121976716}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.24
+  m_Height: 2.46
+  m_Direction: 2
+  m_Center: {x: 0, y: 0.23, z: 0}
 --- !u!114 &6397557392674755430 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5966360610210741285, guid: 21984106fb79a934aaf451ff0c192a13, type: 3}
   m_PrefabInstance: {fileID: 721831379351105347}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 798866026121976716}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f17dcd88515a074ea5065c4f913a19c, type: 3}

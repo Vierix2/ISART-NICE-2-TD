@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6924046250274957080}
   - component: {fileID: 3967589540788738760}
-  - component: {fileID: 5814578876591103687}
   - component: {fileID: 2583822355241683159}
   - component: {fileID: 5966360610210741285}
   - component: {fileID: 6521038883121380280}
@@ -68,27 +67,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!65 &5814578876591103687
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77214010035090639}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.94, y: 0.51, z: 2.9}
-  m_Center: {x: 0, y: 0.22, z: 0.0109458}
 --- !u!114 &2583822355241683159
 MonoBehaviour:
   m_ObjectHideFlags: 0
