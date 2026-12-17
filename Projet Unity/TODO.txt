@@ -2,5 +2,5 @@ VIERI:
 
 - finir 
 - crow boost
-- base damage
-- axe open function
+- game over at base destroyed
+- axe open function switch pause play

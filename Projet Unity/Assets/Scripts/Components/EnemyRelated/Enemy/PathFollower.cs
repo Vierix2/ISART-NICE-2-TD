@@ -28,6 +28,16 @@ public class PathFollower : MonoBehaviour
     {
         type=GetComponent<EnemyBase>().GetEnemyType();
         Speed=enemyData.EnemyStats[type].Speed;
+        follower=new GameObject();
+        follower.transform.SetParent(transform.parent);
+        SplineAnimate animate=follower.AddComponent<SplineAnimate>();
+        animate.AnimationMethod=SplineAnimate.Method.Speed;
+        animate.Loop=SplineAnimate.LoopMode.Once;
+        animate.Container=Path;
+        animate.MaxSpeed=Speed;
+        animate.Play();
+        
+        splineanimate=animate;
         target=splineanimate.gameObject.transform;
         splineanimate.Completed+=OnPathFinished;
         /*DetectionCollider=GetComponent<SphereCollider>();
@@ -41,16 +51,7 @@ public class PathFollower : MonoBehaviour
         animate.MaxSpeed=speed;
         animate.Play();*/
         
-        follower=new GameObject();
-        follower.transform.SetParent(transform.parent);
-        SplineAnimate animate=follower.AddComponent<SplineAnimate>();
-        animate.AnimationMethod=SplineAnimate.Method.Speed;
-        animate.Loop=SplineAnimate.LoopMode.Once;
-        animate.Container=Path;
-        animate.MaxSpeed=Speed;
-        animate.Play();
         
-        splineanimate=animate;
         
     }
     //se recup avec .NormalizedTime
@@ -58,6 +59,14 @@ public class PathFollower : MonoBehaviour
     {
         return splineanimate;
                 
+    }
+    public void Pause()
+    {
+        if(splineanimate.IsPlaying)splineanimate.Pause();
+    }
+    public void Play()
+    {
+        if(!splineanimate.IsPlaying)splineanimate.Play();
     }
     /*void OnTriggerEnter(Collider other)
     {

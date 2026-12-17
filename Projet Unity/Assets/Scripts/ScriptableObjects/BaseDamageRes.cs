@@ -8,7 +8,7 @@ public class BaseDamageRes : ScriptableObject
     public event Action<float> TakeDamage;
     public void InflictDamageOnBase(float damage)
     {
-        TakeDamage.Invoke(damage);
+        TakeDamage?.Invoke(damage);
     }
 
 }

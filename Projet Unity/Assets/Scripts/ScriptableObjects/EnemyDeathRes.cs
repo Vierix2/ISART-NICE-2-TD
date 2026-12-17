@@ -8,7 +8,7 @@ public class EnemyDeathRes : ScriptableObject
     public event Action<EnemyBase> Death;
     public void EnemyDeath(EnemyBase death)
     {
-        Death.Invoke(death);
+        Death?.Invoke(death);
     }
 
 }

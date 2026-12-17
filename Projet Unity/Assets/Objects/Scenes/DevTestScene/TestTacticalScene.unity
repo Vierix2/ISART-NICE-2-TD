@@ -4902,6 +4902,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 884531321}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &930130255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930130257}
+  - component: {fileID: 930130256}
+  m_Layer: 0
+  m_Name: Base
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &930130256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930130255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2e9cfdb635053f418527125301037fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Base
+  baseDamageRes: {fileID: 11400000, guid: 3f4473eb4c6295a4280e1d7e209b2d62, type: 2}
+  <Health>k__BackingField: 20
+--- !u!4 &930130257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 930130255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.18729, y: 0.025, z: 8.11799}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &989925814
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5539,8 +5585,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   path: {fileID: 1590161522}
-  enemyData: {fileID: 11400000, guid: f9abf40f00ad1194aab2c7da645426c7, type: 2}
+  container: {fileID: 0}
   waveHandlerRes: {fileID: 11400000, guid: ab9792fdd59540441a8ab6452e8e49b9, type: 2}
+  Prefabs:
+    entries:
+    - Key: 0
+      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+    - Key: 1
+      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+    - Key: 2
+      Value: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
   waves:
   - Elements:
     - Type: 1
@@ -10645,3 +10699,4 @@ SceneRoots:
   - {fileID: 1956600142}
   - {fileID: 1501604538}
   - {fileID: 1158191358}
+  - {fileID: 930130257}

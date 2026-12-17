@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Base : MonoBehaviour,IDamageable
 {   
-    private BaseDamageRes baseDamageRes;
+    [SerializeField] private BaseDamageRes baseDamageRes;
     [field:SerializeField] public float Health {get;private set;}
     void Start()
     {
@@ -16,9 +16,14 @@ public class Base : MonoBehaviour,IDamageable
         {
             
             Destroy(gameObject);
+            DB.Log("Loss");
 
         }
     }
+    void OnDestroy()
+    {
+        baseDamageRes.TakeDamage-=TakeDamage;
+    }
 
-    
+
 }

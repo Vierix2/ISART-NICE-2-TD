@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b513a159676a856479554c99fe4fe865, type: 3}
+  m_Script: {fileID: 11500000, guid: 069c88bdbfddee84d963f51918f8550c, type: 3}
   m_Name: EnemyData
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   EnemyStats:
@@ -17,18 +17,15 @@ MonoBehaviour:
     - Key: 0
       Value:
         <Health>k__BackingField: 25
-        <Speed>k__BackingField: 7
+        <Speed>k__BackingField: 8
         <DMG>k__BackingField: 1
-        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
     - Key: 1
       Value:
-        <Health>k__BackingField: 100
+        <Health>k__BackingField: 75
         <Speed>k__BackingField: 5
         <DMG>k__BackingField: 5
-        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
     - Key: 2
       Value:
         <Health>k__BackingField: 50
         <Speed>k__BackingField: 5
-        <DMG>k__BackingField: 2
-        <Prefab>k__BackingField: {fileID: 2995131080440469292, guid: 497be6f9e7a4e5a44911a829ca7f4d30, type: 3}
+        <DMG>k__BackingField: 5
