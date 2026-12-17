@@ -6,6 +6,12 @@ using System;
 public struct WaveData
 {
     public List<WaveElement> Elements;
+    public enum EEnemyType
+    {
+        Spirit,
+        Golem,
+        Crow
+    }
     
 }
 [Serializable]
@@ -31,7 +37,7 @@ public struct WaveSpreadData
 [Serializable]
 public struct WaveElement
 {
-    public EnemyData.EEnemyType Type;
+    public WaveData.EEnemyType Type;
     public float TimeSinceStart;
     public int Number;
     public float IntervalIfMany;
@@ -41,9 +47,9 @@ public struct WaveElement
 public struct WaveIndividualElement
 {
     
-    public EnemyData.EEnemyType Type;
+    public WaveData.EEnemyType Type;
     public float TimeSinceStart;
-    public static WaveIndividualElement Init(EnemyData.EEnemyType type, float timeSinceStart)
+    public static WaveIndividualElement Init(WaveData.EEnemyType type, float timeSinceStart)
     {
         WaveIndividualElement element=new WaveIndividualElement();
         element.Type=type;

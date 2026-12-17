@@ -9,11 +9,13 @@ public class EnemySpawner : MonoBehaviour
 {
     
     [SerializeField] private SplineContainer path;
+    [SerializeField] private GameObject container;
 
-    [SerializeField] private EnemyData enemyData;
+
     [SerializeField] private WaveHandlerRes waveHandlerRes;
     
     private float time;
+    [SerializeField] private SerializableDictionary<WaveData.EEnemyType,GameObject> Prefabs;
     
     [SerializeField] private WaveData[] waves = new WaveData[5];
     
@@ -65,7 +67,11 @@ public class EnemySpawner : MonoBehaviour
             WaveIndividualElement element=spreadedWave[waveHandlerRes.CurrentWave].Elements[0];
             //Debug.Log("spawn"+time);
             time=nextSpawn;
-            PathFollower enemy=Instantiate(enemyData.EnemyStats[element.Type].Prefab,transform.position,transform.rotation).GetComponent<PathFollower>();
+
+            PathFollower enemy;
+            if(container!=null)enemy=Instantiate(Prefabs[element.Type],transform.position,transform.rotation,container.transform).GetComponent<PathFollower>();
+            else enemy=Instantiate(Prefabs[element.Type],transform.position,transform.rotation).GetComponent<PathFollower>();
+            
             if(spreadedWave[waveHandlerRes.CurrentWave].Elements.Count>1)nextSpawn=spreadedWave[waveHandlerRes.CurrentWave].Elements[1].TimeSinceStart;
             spreadedWave[waveHandlerRes.CurrentWave].Elements.RemoveAt(0);
             enemy.Path=path;

@@ -1,5 +1,6 @@
 VIERI:
 
-- Targetable
-- Damageable
-- Spawner
+- finir 
+- crow boost
+- base damage
+- axe open function

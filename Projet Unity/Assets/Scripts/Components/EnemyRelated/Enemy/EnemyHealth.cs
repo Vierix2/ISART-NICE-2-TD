@@ -7,9 +7,10 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         Health-=damage;
+        DB.Log("Damage"+damage+"health"+Health);
         if (Health <= 0)
         {
-            DB.Log("Damage"+damage+"health"+Health);
+            
             Destroy(gameObject);
 
         }

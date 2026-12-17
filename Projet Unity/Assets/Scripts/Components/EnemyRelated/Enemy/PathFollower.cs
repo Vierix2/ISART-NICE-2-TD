@@ -6,7 +6,10 @@ using UnityEngine.UIElements;
 public class PathFollower : MonoBehaviour
 {
     public SplineContainer Path;
-    [SerializeField] private float Speed=5;
+    
+    private float Speed=5;
+    [SerializeField] private BaseDamageRes baseDamageRes;
+    [SerializeField] private EnemyData enemyData;
     /*public SphereCollider DetectionCollider;
     private List<PathFollower> others=new List<PathFollower>();
     private float mindist=1.1f;
@@ -19,9 +22,12 @@ public class PathFollower : MonoBehaviour
     private SplineAnimate splineanimate;
     private GameObject follower;
     private Transform target;
+    private WaveData.EEnemyType type;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        type=GetComponent<EnemyBase>().GetEnemyType();
+        Speed=enemyData.EnemyStats[type].Speed;
         target=splineanimate.gameObject.transform;
         splineanimate.Completed+=OnPathFinished;
         /*DetectionCollider=GetComponent<SphereCollider>();
@@ -36,6 +42,7 @@ public class PathFollower : MonoBehaviour
         animate.Play();*/
         
         follower=new GameObject();
+        follower.transform.SetParent(transform.parent);
         SplineAnimate animate=follower.AddComponent<SplineAnimate>();
         animate.AnimationMethod=SplineAnimate.Method.Speed;
         animate.Loop=SplineAnimate.LoopMode.Once;
@@ -46,9 +53,10 @@ public class PathFollower : MonoBehaviour
         splineanimate=animate;
         
     }
-    public void Init(object dependency)
+    //se recup avec .NormalizedTime
+    public SplineAnimate GetSplineAnimate()
     {
-        
+        return splineanimate;
                 
     }
     /*void OnTriggerEnter(Collider other)
@@ -62,13 +70,13 @@ public class PathFollower : MonoBehaviour
     void OnPathFinished()
     {
         splineanimate.Completed-=OnPathFinished;
+        baseDamageRes.InflictDamageOnBase(enemyData.EnemyStats[type].DMG);
+       
         Destroy(gameObject);
         Destroy(follower);
     }
     void Update()
     {
-        
-        
         Move();
     }
     
