@@ -1,6 +1,4 @@
 VIERI:
 
 - finir 
-- crow boost
-- game over at base destroyed
-- axe open function switch pause play
+- DOTdamage component

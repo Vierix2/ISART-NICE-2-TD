@@ -6,7 +6,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [field:SerializeField] public float Health {get;private set;}
     [SerializeField] private float damageReduction=0.4f;
     public bool HasDMGReduction;
-
+    
     void Start()
     {
         HasDMGReduction=false;
