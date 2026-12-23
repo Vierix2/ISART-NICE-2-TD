@@ -13,7 +13,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] private TMP_Dropdown toggleFull;
     private List<Resolution> resolutions = new List<Resolution>();
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         BuildResolutionDropDown();
@@ -62,7 +61,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
     }
     
 
-    // Update is called once per frame
     void Update()
     {
         
