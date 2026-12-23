@@ -16,6 +16,8 @@ public class Collectible : MonoBehaviour
     [SerializeField] private List<Transform> posList;
     [SerializeField] private ECollectibleType collectibleType;
     [SerializeField] private Transform visual;
+    [SerializeField] private Collider customCollider;
+    //this isn't an optional field to fill out! Make sure to move the collider component to Collectible directly, NOT the visual.
 
     [Header("Gold settings")]
     [SerializeField] private IntGameEvent addGold;
@@ -34,6 +36,8 @@ public class Collectible : MonoBehaviour
 
     void Start()
     {
+        //i have to restructure all this
+
 
         //gold is checked first because most collectibles will be gold. this way it doesnt need 3 other ifs.
         if (collectibleType == ECollectibleType.GOLD) 
@@ -42,7 +46,7 @@ public class Collectible : MonoBehaviour
         } 
         else if (collectibleType == ECollectibleType.TRAP)
         {
-            item = new TrapData();
+            //item = new TrapData();
         }
         else
         {
@@ -70,11 +74,13 @@ public class Collectible : MonoBehaviour
         {
             if (collectibleType == ECollectibleType.GOLD)
             {
-                addGold.CallEvent(goldAmount);
+                addGold?.CallEvent(goldAmount);
+                Debug.Log("Collected "+ goldAmount+ " Gold");
             }
             else
             {
-                addItem.CallEvent(item);
+                addItem?.CallEvent(item);
+                Debug.Log("Collected " + collectibleType.ToString());
             }
         }
 

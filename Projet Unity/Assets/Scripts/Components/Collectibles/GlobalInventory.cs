@@ -5,8 +5,8 @@ using System.Collections.Generic;
 public class GlobalInventory : MonoBehaviour
 {
     public int GoldAmount { get; private set; }
-    public List<TrapData> TrapList { get; private set; }
-    public List<MutationData> MutationList { get; private set; }
+    public List<TrapData> TrapList { get; private set; } = new List<TrapData>();
+    public List<MutationData> MutationList { get; private set; } = new List<MutationData>();
     [SerializeField] private IntGameEvent addGoldEvent;
     [SerializeField] private ItemGameEvent addItemEvent;
 
