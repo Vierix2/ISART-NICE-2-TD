@@ -41,6 +41,7 @@ public struct WaveElement
     public float TimeSinceStart;
     public int Number;
     public float IntervalIfMany;
+    public int[] PathIndex;
     
 }
 [Serializable]

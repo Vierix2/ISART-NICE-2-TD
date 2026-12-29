@@ -254,8 +254,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c138d2e2999f44fa94c53e7e1a5307, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  <Health>k__BackingField: 100
   damageReduction: 0.4
+  enemyData: {fileID: 11400000, guid: f9abf40f00ad1194aab2c7da645426c7, type: 2}
   HasDMGReduction: 0
 --- !u!114 &4307827258670170982
 MonoBehaviour:

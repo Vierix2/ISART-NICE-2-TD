@@ -28,6 +28,7 @@ public class PathFollower : MonoBehaviour
     {
         type=GetComponent<EnemyBase>().GetEnemyType();
         Speed=enemyData.EnemyStats[type].Speed;
+        DB.Log(Speed+"speed"+type);
         follower=new GameObject();
         follower.transform.SetParent(transform.parent);
         SplineAnimate animate=follower.AddComponent<SplineAnimate>();
