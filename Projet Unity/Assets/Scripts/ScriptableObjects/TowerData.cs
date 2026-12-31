@@ -1,6 +1,16 @@
 using System;
 using UnityEngine;
 
+public enum ITargetType
+{
+    FIRST_TARGET = 0,
+    LAST_TARGET = 1,
+    HIGHEST_LIFE = 2,
+    LOWEST_LIFE = 3,
+    NEAREST = 4,
+    FARTHEST = 5
+}
+
 [CreateAssetMenu(fileName = "TowerData", menuName = "Scriptable Objects/TowerData")]
 public class TowerData : ScriptableObject
 {

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7481948194871592413}
   - component: {fileID: 1888582022492771186}
   - component: {fileID: -7186559582062391795}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: ClassiqueTurret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 6258746863004767224}
   - component: {fileID: 623595044200254917}
   - component: {fileID: 1106169275670173592}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Canon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

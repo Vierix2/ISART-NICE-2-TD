@@ -34,7 +34,7 @@ public class EnemySpawner : MonoBehaviour
         }
         foreach(WaveIndividualElement element in spreadedWave[waveHandlerRes.CurrentWave].Elements)
         {
-            DB.Log("Type"+element.Type.ToString()+" time"+element.TimeSinceStart);
+            // DB.Log("Type"+element.Type.ToString()+" time"+element.TimeSinceStart);
         }
         NextWave();
         

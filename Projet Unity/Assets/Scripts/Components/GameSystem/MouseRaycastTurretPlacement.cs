@@ -1,19 +1,13 @@
-using System;
-using System.Runtime.CompilerServices;
-using System.Runtime.Serialization;
-using Unity.VisualScripting;
-using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class MouseRaycastTurretPlacement : MonoBehaviour
 {
-    [SerializeField] private GameObject trashGameOject;
+    [SerializeField] private GameObject turretContainerGameOject;
     [SerializeField] private Camera playerCamera;
     [SerializeField] private TowerPlacementStatementHandler towerPlacementStatementHandler;
 
     private TowerGenerator towerGenerator = new TowerGenerator();
-
     private Vector3 TURRET_PLACEMENT_OFFSET = new Vector3(0,0.5f,0);
     private InputAction mousePosition;
     private InputAction mouseClick;
@@ -23,6 +17,12 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
     private int maxTower = 1;
     private int numTowerPlaced = 0;
 
+    void Start()
+    {
+        if (playerCamera == null) Debug.LogError("[MouseRaycastTurretPlacement.Start] Camera not set in inspector");
+        if (turretContainerGameOject == null) Debug.LogError("[MouseRaycastTurretPlacement.Start] Container not set in inspector");
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -30,7 +30,6 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
         {
             mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
             mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
-            Mouse playerMouse = Mouse.current;
             Ray mouseRay = playerCamera.ScreenPointToRay(mousePosition.ReadValue<Vector2>());
 
 
@@ -44,13 +43,13 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
                     
                     if (mouseClick.ReadValue<float>() == 1 && numTowerPlaced < maxTower)
                     {
-                        towerGenerator.CreateTower(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, trashGameOject.transform);
+                        towerGenerator.CreateTower(towerPlacementStatementHandler.GetPrefab(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, turretContainerGameOject.transform);
                         numTowerPlaced++;
                     }
                 }
                 else
                 {
-                    turretPreview = Instantiate(towerPlacementStatementHandler.GetGhost(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, Quaternion.identity, trashGameOject.transform);
+                    turretPreview = Instantiate(towerPlacementStatementHandler.GetGhost(towerPlacementStatementHandler.CurrentSelectedTower), mouseHitGroundPosition, Quaternion.identity, turretContainerGameOject.transform);
                     turretPreview.transform.position = mouseHitGroundPosition;
                     IsGhostCreated = true;
                 }

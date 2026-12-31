@@ -14,6 +14,7 @@ public class CoreTurret : MonoBehaviour, ITower
 {
     [field:SerializeField] public TowerData TowerData{get;private set;}
     [field:SerializeField] public GameObject TowerRangeGameObjectPrefab {get;private set;}
+    private ITargetType targetType;
     private GameObject towerRangeGameObject;
     public TowerRangeSystem TowerRangeSystem {get; private set;}
     public TowerTargetSystem TowerTargetSystem {get;private set;}
@@ -51,5 +52,10 @@ public class CoreTurret : MonoBehaviour, ITower
     {
         GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position, Quaternion.identity,this.transform); 
         return rangeInstance;
+    }
+    public ITargetType ChangeTowerTargeting(ITargetType newTargetType)
+    {
+        targetType = newTargetType;
+        return targetType;
     }
 }
