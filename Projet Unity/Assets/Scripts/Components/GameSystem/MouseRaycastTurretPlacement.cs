@@ -21,17 +21,16 @@ public class MouseRaycastTurretPlacement : MonoBehaviour
     {
         if (playerCamera == null) Debug.LogError("[MouseRaycastTurretPlacement.Start] Camera not set in inspector");
         if (turretContainerGameOject == null) Debug.LogError("[MouseRaycastTurretPlacement.Start] Container not set in inspector");
+        mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
+        mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
     }
 
     // Update is called once per frame
     void Update()
     {
         if (towerPlacementStatementHandler.IsInPlacementState)
-        {
-            mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
-            mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
+        {   
             Ray mouseRay = playerCamera.ScreenPointToRay(mousePosition.ReadValue<Vector2>());
-
 
             //TO DO : Layer mask
             if (Physics.Raycast(playerCamera.transform.position, mouseRay.direction, out RaycastHit hitInfo, Mathf.Infinity, LayerMask.GetMask("Av_Ground")))

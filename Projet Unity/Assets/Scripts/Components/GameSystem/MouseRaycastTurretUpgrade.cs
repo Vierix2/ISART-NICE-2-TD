@@ -13,23 +13,22 @@ public class MouseRaycastTurretUpgrade : MonoBehaviour
 
     void Start()
     {
-        if (playerCamera == null) Debug.LogError("[MouseRaycastTurretPlacement.Start] Camera not set in inspector");
+        if (playerCamera == null) Debug.LogError("[MouseRaycastTurretUpgrade.Start] Camera not set in inspector");
+        mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
+        mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
     }
 
     void Update()
     {
         if (!towerPlacementStatementHandler.IsInPlacementState)
         {
-            mousePosition = GetComponent<PlayerInput>().actions.FindAction("MousePosition");
-            mouseClick = GetComponent<PlayerInput>().actions.FindAction("MouseClick");
-
             Ray mouseRay = playerCamera.ScreenPointToRay(mousePosition.ReadValue<Vector2>());
 
             if (Physics.Raycast(playerCamera.transform.position, mouseRay.direction, out RaycastHit hitInfo, Mathf.Infinity, LayerMask.GetMask("Tower")))
             {
-                if (hitInfo.transform.gameObject.TryGetComponent<CoreTurret>(out CoreTurret components))
+                if (mouseClick.WasPressedThisFrame() && hitInfo.transform.gameObject.TryGetComponent<TowerUpgradeSystem>(out TowerUpgradeSystem towerUpgradeSystem))
                 {
-                    Debug.Log("[MouseRaycastTurretPlacement.Update] Turret hover");
+                    towerUpgradeSystem.OpenUpgradePannel();
                 }
             }
         }

@@ -14,18 +14,16 @@ public class CoreTurret : MonoBehaviour, ITower
 {
     [field:SerializeField] public TowerData TowerData{get;private set;}
     [field:SerializeField] public GameObject TowerRangeGameObjectPrefab {get;private set;}
-    private ITargetType targetType;
     private GameObject towerRangeGameObject;
-    public TowerRangeSystem TowerRangeSystem {get; private set;}
-    public TowerTargetSystem TowerTargetSystem {get;private set;}
-    public TowerUpgradeSystem TowerUpgradeSystem {get;private set;}
+    public TowerRangeSystem TowerRangeSystemProp {get; private set;}
+    public TowerTargetSystem TowerTargetSystemProp {get;private set;}
+    public TowerUpgradeSystem TowerUpgradeSystemProp {get;private set;}
     public List<ITargetable> TargetInRange {get;private set;} = new List<ITargetable>();
  
     void Start()
     {
         if (TowerRangeGameObjectPrefab == null) Debug.LogError("[CoreTurret] Tower Range GameObject not set in inspector");
         EntryPoint();
-        Debug.Log("[Core Turret] Turret placed");
     }
 
     void Reset()
@@ -35,27 +33,23 @@ public class CoreTurret : MonoBehaviour, ITower
     public void EntryPoint()
     {
         //Add all components systems
-        TowerTargetSystem = this.AddComponent<TowerTargetSystem>();
-        TowerUpgradeSystem = this.AddComponent<TowerUpgradeSystem>();
+        TowerTargetSystemProp = this.AddComponent<TowerTargetSystem>();
 
         towerRangeGameObject = CreateRange();
 
         //Get All components script system
-        TowerRangeSystem = towerRangeGameObject.GetComponent<TowerRangeSystem>();
+        TowerRangeSystemProp = towerRangeGameObject.GetComponent<TowerRangeSystem>();
+        TowerUpgradeSystemProp = GetComponent<TowerUpgradeSystem>();
 
         //Initialise all component
-        TowerRangeSystem.Initialisation(TowerData);
-        TowerTargetSystem.Initialisation(this);
+        TowerRangeSystemProp.Initialisation(TowerData);
+        TowerTargetSystemProp.Initialisation(this);
     }
 
     private GameObject CreateRange()
     {
-        GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position, Quaternion.identity,this.transform); 
+        GameObject rangeInstance = Instantiate(TowerRangeGameObjectPrefab, transform.position - new Vector3(0,0.4f,0), Quaternion.identity,this.transform); 
         return rangeInstance;
     }
-    public ITargetType ChangeTowerTargeting(ITargetType newTargetType)
-    {
-        targetType = newTargetType;
-        return targetType;
-    }
+    
 }

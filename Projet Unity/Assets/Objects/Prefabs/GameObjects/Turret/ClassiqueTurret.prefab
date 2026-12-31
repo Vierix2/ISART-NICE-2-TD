@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7481948194871592413}
   - component: {fileID: 1888582022492771186}
   - component: {fileID: -7186559582062391795}
+  - component: {fileID: -9214653163433944770}
   m_Layer: 12
   m_Name: ClassiqueTurret
   m_TagString: Untagged
@@ -128,6 +129,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoreTurret
   <TowerData>k__BackingField: {fileID: 11400000, guid: 9642ef9db9310024db33d1647fab2eb1, type: 2}
   <TowerRangeGameObjectPrefab>k__BackingField: {fileID: 7935871467652554931, guid: 23f58a8ea668aed4ebf0c28181c34033, type: 3}
+--- !u!114 &-9214653163433944770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2940212796326674377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46ed40ea1c9a0b6458e02287f559ac45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerUpgradeSystem
+  towerUpgradeEvent: {fileID: 11400000, guid: ac8f8eb8222319c49b24f9f301bafa7e, type: 2}
 --- !u!1 &4310818481701448843
 GameObject:
   m_ObjectHideFlags: 0

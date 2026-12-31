@@ -7,6 +7,7 @@ public class TowerTargetSystem : MonoBehaviour
     private float _tickbeforeaction = 0.1f;
     private float _itick = 0;
     private ITower tower;
+    private ITargetType targetType;
 
 
     // Update is called once per frame
@@ -25,5 +26,11 @@ public class TowerTargetSystem : MonoBehaviour
     public void Initialisation(ITower towerToGive)
     {
         tower = towerToGive;   
+    }
+
+    public ITargetType ChangeTowerTargeting(ITargetType newTargetType)
+    {
+        targetType = newTargetType;
+        return targetType;
     }
 }

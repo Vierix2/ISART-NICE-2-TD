@@ -18,8 +18,6 @@ public class TowerRangeSystem : MonoBehaviour
         towerData = initTowerData;
         isOnGhostTurret = false;
         UpdateRangePreview();
-
-        towerData.OnTowerUpgradeAction += UpdateRangePreview;
     }
     
     public void UpdateRangePreview()

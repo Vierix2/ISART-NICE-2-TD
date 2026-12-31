@@ -1325,6 +1325,7 @@ GameObject:
   - component: {fileID: 1789879741}
   - component: {fileID: 1789879740}
   - component: {fileID: 1789879742}
+  - component: {fileID: 1789879743}
   m_Layer: 0
   m_Name: UpgradePanel
   m_TagString: Untagged
@@ -1404,6 +1405,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f62018936cb64c408fc3e62f991a4c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradePanel
+  towerUpgradeEvent: {fileID: 11400000, guid: ac8f8eb8222319c49b24f9f301bafa7e, type: 2}
+--- !u!225 &1789879743
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1789879738}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1906728982
 GameObject:
   m_ObjectHideFlags: 0
