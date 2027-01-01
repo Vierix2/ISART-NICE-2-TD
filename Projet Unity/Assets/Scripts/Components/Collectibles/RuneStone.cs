@@ -23,7 +23,11 @@ public class RuneStone : MonoBehaviour
 
     void Update()
     {
-        
+        // Test temporaire pour HUD
+        if (Input.GetKeyDown(KeyCode.R) && health != null)
+        {
+            health.TakeDamage(health.Health);
+        }
     }
 
     private void OnDepleted()

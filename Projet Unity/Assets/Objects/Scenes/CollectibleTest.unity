@@ -731,13 +731,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aaba5172c62e464ab301ee97cb071f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceHUD
-  counters: {fileID: 1886081933}
+  globalInventory: {fileID: 1623308898}
   goldText: {fileID: 1257705035}
   runeText: {fileID: 1953845370}
   wispText: {fileID: 1674855367}
-  goldPrefix: 
-  runePrefix: 
-  wispPrefix: 
 --- !u!1001 &576465628
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1613,55 +1610,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1674855365}
   m_CullTransparentMesh: 1
---- !u!1 &1886081932
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1886081934}
-  - component: {fileID: 1886081933}
-  m_Layer: 0
-  m_Name: ResourceManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1886081933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1886081932}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f57088a9d205284f9fbc26cdc3f6def, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceCounters
-  onGoldAdded: {fileID: 11400000, guid: affd8c03be1abf242834b1707dcfed2e, type: 2}
-  onItemAdded: {fileID: 11400000, guid: 384455ddd3f5520409b2b1b0632cead1, type: 2}
-  goldCount: 0
-  runeCount: 0
-  wispCount: 0
---- !u!4 &1886081934
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1886081932}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.30293, y: -2.41921, z: 0.39561}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1953845368
 GameObject:
   m_ObjectHideFlags: 0
@@ -1813,5 +1761,4 @@ SceneRoots:
   - {fileID: 576465628}
   - {fileID: 656143405}
   - {fileID: 1055375202}
-  - {fileID: 1886081934}
   - {fileID: 414480345}
