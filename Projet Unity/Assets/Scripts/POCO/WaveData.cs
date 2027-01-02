@@ -31,6 +31,7 @@ public struct WaveSpreadData
             }
             
         }
+        wave.Elements.Sort((a, b) => a.TimeSinceStart.CompareTo(b.TimeSinceStart));
         return wave;
     }
 }

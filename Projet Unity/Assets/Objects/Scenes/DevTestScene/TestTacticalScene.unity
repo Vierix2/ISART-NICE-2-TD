@@ -5713,6 +5713,42 @@ MonoBehaviour:
       Number: 3
       IntervalIfMany: 0.5
       PathIndex: 0100000002000000
+  - Elements:
+    - Type: 0
+      TimeSinceStart: 0.1
+      Number: 1
+      IntervalIfMany: 0
+      PathIndex: 0100000002000000
+    - Type: 0
+      TimeSinceStart: 1
+      Number: 2
+      IntervalIfMany: 0.5
+      PathIndex: 0100000002000000
+    - Type: 0
+      TimeSinceStart: 4
+      Number: 3
+      IntervalIfMany: 0.5
+      PathIndex: 0100000002000000
+    - Type: 0
+      TimeSinceStart: 7
+      Number: 2
+      IntervalIfMany: 0.5
+      PathIndex: 0100000002000000
+    - Type: 0
+      TimeSinceStart: 7
+      Number: 1
+      IntervalIfMany: 0.5
+      PathIndex: 0000000003000000
+    - Type: 0
+      TimeSinceStart: 10
+      Number: 2
+      IntervalIfMany: 0.5
+      PathIndex: 0000000003000000
+    - Type: 0
+      TimeSinceStart: 10
+      Number: 3
+      IntervalIfMany: 0.5
+      PathIndex: 0100000002000000
     - Type: 1
       TimeSinceStart: 13
       Number: 1
@@ -5728,20 +5764,74 @@ MonoBehaviour:
       Number: 2
       IntervalIfMany: 0.5
       PathIndex: 0000000003000000
-    - Type: 1
+    - Type: 0
       TimeSinceStart: 17
+      Number: 3
+      IntervalIfMany: 0.25
+      PathIndex: 0000000003000000
+  - Elements:
+    - Type: 0
+      TimeSinceStart: 0.75
+      Number: 8
+      IntervalIfMany: 1.5
+      PathIndex: 01000000
+    - Type: 0
+      TimeSinceStart: 1.5
+      Number: 8
+      IntervalIfMany: 1.5
+      PathIndex: 02000000
+    - Type: 1
+      TimeSinceStart: 2
       Number: 1
       IntervalIfMany: 0.5
       PathIndex: 0000000003000000
-  - Elements: []
-  - Elements: []
-  - Elements: []
-  - Elements: []
+    - Type: 1
+      TimeSinceStart: 9
+      Number: 1
+      IntervalIfMany: 1
+      PathIndex: 0100000002000000
+    - Type: 0
+      TimeSinceStart: 14
+      Number: 3
+      IntervalIfMany: 0.75
+      PathIndex: 0100000002000000
+  - Elements:
+    - Type: 0
+      TimeSinceStart: 0.5
+      Number: 6
+      IntervalIfMany: 1
+      PathIndex: 01000000
+    - Type: 0
+      TimeSinceStart: 1
+      Number: 6
+      IntervalIfMany: 1
+      PathIndex: 02000000
+    - Type: 1
+      TimeSinceStart: 1
+      Number: 1
+      IntervalIfMany: 0.5
+      PathIndex: 03000000
+    - Type: 0
+      TimeSinceStart: 6
+      Number: 4
+      IntervalIfMany: 0.25
+      PathIndex: 03000000
+    - Type: 1
+      TimeSinceStart: 6
+      Number: 2
+      IntervalIfMany: 0.5
+      PathIndex: 00000000
+    - Type: 0
+      TimeSinceStart: 11
+      Number: 6
+      IntervalIfMany: 0.25
+      PathIndex: 00000000
   spawners:
   - {fileID: 1986337125}
   - {fileID: 1209003229}
   - {fileID: 1873795889}
   - {fileID: 686859183}
+  StartOnThisWave: 0
 --- !u!1 &1179219554
 GameObject:
   m_ObjectHideFlags: 0

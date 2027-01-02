@@ -10,6 +10,7 @@ public class WaveHandler : MonoBehaviour
     [SerializeField] private WaveHandlerRes waveHandlerRes;
     [SerializeField] private WaveData[] waves = new WaveData[5];
     [SerializeField] private List<EnemySpawner> spawners;
+    [SerializeField] private int StartOnThisWave=0;
     private int nTotalWave=0;
     private int CurrentWave=-1;
     private float time=0;
@@ -27,7 +28,10 @@ public class WaveHandler : MonoBehaviour
                 nTotalWave++;
             }
         }
-
+        if (StartOnThisWave < nTotalWave)
+        {
+            CurrentWave=StartOnThisWave-1;
+        }
         waveHandlerRes.SubstractEnemyCountEvent+=SubstractEnemyCount;
     }
 
